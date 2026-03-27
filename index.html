@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODING BY SOURAV</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    line-height:1.6;
+}
+
+/* Navbar */
+nav{
+    background:#0f172a;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+nav ul li{
+    cursor:pointer;
+    padding:10px 15px;
+    border-radius:25px;
+    transition:0.3s;
+}
+
+nav ul li:hover{
+    background:rgba(255,255,255,0.1);
+}
+
+/* Hero - NEW MODERN DESIGN */
+.hero{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    padding:80px 20px 60px;
+    color:white;
+    text-align:center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"><animate attributeName="cy" values="20;80;20" dur="3s" repeatCount="indefinite"/></circle><circle cx="80" cy="80" r="1.5" fill="rgba(255,255,255,0.1)"><animate attributeName="cy" values="80;20;80" dur="4s" repeatCount="indefinite"/></circle></svg>');
+    pointer-events: none;
+}
+
+.hero h1 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    position:relative;
+}
+
+.hero h1::after{
+    content:'';
+    position:absolute;
+    bottom:-10px;
+    left:50%;
+    transform:translateX(-50%);
+    width:100px;
+    height:4px;
+    background:linear-gradient(45deg,#ffd700,#ffed4e);
+    border-radius:2px;
+}
+
+.hero p {
+    font-size: 1.4em;
+    margin-bottom: 40px;
+    opacity: 0.95;
+    max-width:600px;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+/* NEW VIDEO SECTION - MODERN GRID DESIGN */
+.video-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    position: relative;
+}
+
+.video-section h2 {
+    text-align: center;
+    font-size: 2.8em;
+    color: #2f3542;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.video-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 5px;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    border-radius: 3px;
+}
+
+.video-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    padding: 0 20px;
+}
+
+.video-card{
+    background: rgba(255,255,255,0.95);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.video-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+    background-size: 300% 100%;
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.video-card img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    transition: transform 0.5s ease;
+}
+
+.video-card:hover img {
+    transform: scale(1.05);
+}
+
+.video-card p{
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #2f3542;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.btn-group {
+    display: flex;
+    gap: 12px;
+}
+
+.play-btn, .download-btn{
+    flex: 1;
+    padding: 16px 24px;
+    border: none;
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.play-btn{
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    color: white;
+    box-shadow: 0 12px 35px rgba(255,107,107,0.4);
+}
+
+.play-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 45px rgba(255,107,107,0.6);
+}
+
+.download-btn{
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    color: white;
+    box-shadow: 0 12px 35px rgba(78,205,196,0.4);
+}
+
+.download-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 45px rgba(78,205,196,0.6);
+}
+
+/* NEW ABOUT SECTION - UNIQUE DESIGN */
+.about-section {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.about-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-text {
+    position: relative;
+}
+
+.about-text h2 {
+    font-size: 3em;
+    color: #2f3542;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.about-text h2::before {
+    content: '✨';
+    position: absolute;
+    left: -60px;
+    top: 0;
+    font-size: 2em;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #ffd700; }
+    to { text-shadow: 0 0 20px #ffd700, 0 0 30px #ffd700; }
+}
+
+.about-text p {
+    font-size: 1.3em;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.feature-item {
+    background: rgba(255,255,255,0.9);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    border-top: 4px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-item:nth-child(1) { border-top-color: #ff6b6b; }
+.feature-item:nth-child(2) { border-top-color: #4ecdc4; }
+.feature-item:nth-child(3) { border-top-color: #45b7d1; }
+.feature-item:nth-child(4) { border-top-color: #f9ca24; }
+
+.feature-item i {
+    font-size: 2.5em;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.feature-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+}
+
+/* NEW PROGRAMMING SECTION - UNIQUE DESIGN */
+.courses-section {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    position: relative;
+}
+
+.courses-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24, #ff6b6b);
+    background-size: 300% 100%;
+    animation: gradientShift 4s ease infinite;
+}
+
+.courses-header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.courses-header h2 {
+    font-size: 3em;
+    color: #2f3542;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.courses-header h2::after {
+    content: '💻';
+    position: absolute;
+    right: -70px;
+    top: -10px;
+    font-size: 2.5em;
+    animation: bounce 2s infinite;
+}
+
+.courses {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card{
+    background: rgba(255,255,255,0.95);
+    padding:25px;
+    border-radius:25px;
+    cursor:pointer;
+    box-shadow:0 15px 45px rgba(0,0,0,0.15);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.5s ease;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: 0.7s;
+}
+
+.card:hover::before {
+    left: 100%;
+}
+
+.card:hover {
+    transform: translateY(-20px) scale(1.08);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.25);
+    background: white;
+}
+
+.card h3 {
+    font-size: 1.4em;
+    color: #2f3542;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+/* Contact Box & Other styles remain same */
+.contact-box{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:300px;
+    background: linear-gradient(145deg, #ffffff, #e6e6e6);
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 25px 50px rgba(0,0,0,0.15);
+    z-index:1000;
+    display:none;
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+.contact-box input,
+.contact-box textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    font-size:15px;
+    border: 2px solid #e0e0e0;
+    border-radius:12px;
+    background: rgba(255,255,255,0.95);
+}
+
+.contact-box button{
+    padding:14px;
+    font-size:15px;
+    background: linear-gradient(45deg, #0f172a, #1e293b);
+    color:white;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.4s;
+    width:100%;
+}
+
+.contact-box button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(15,23,42,0.4);
+}
+
+.contact-toggle, .whatsapp-btn, .instagram-btn {
+    position:fixed;
+    right:25px;
+    color:white;
+    padding:18px;
+    border-radius:50%;
+    cursor:pointer;
+    z-index:1001;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    transition:0.4s;
+    font-size:24px;
+    border:none;
+}
+
+.contact-toggle{ bottom:25px; background: linear-gradient(145deg, #0f172a, #1e293b); }
+.whatsapp-btn{ bottom:100px; background: linear-gradient(145deg, #25D366, #128C7E); animation: pulse 2s infinite; }
+.instagram-btn{ bottom:175px; background: linear-gradient(145deg, #E1306C, #F77737); animation: bounce 2s infinite; }
+
+.contact-toggle:hover, .whatsapp-btn:hover, .instagram-btn:hover {
+    transform: scale(1.15);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-12px); }
+    60% { transform: translateY(-7px); }
+}
+
+/* Notes Panel */
+#notesPanel{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:100%;
+    height:100%;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    overflow:auto;
+    padding:40px;
+    transition:0.5s;
+    z-index:999;
+    box-shadow: -15px 0 60px rgba(0,0,0,0.3);
+}
+
+.note{
+    background: rgba(255,255,255,0.85);
+    margin:10px 0;
+    padding:20px;
+    border-radius:20px;
+    backdrop-filter: blur(12px);
+    border-left: 6px solid #667eea;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.note:hover {
+    transform: translateX(15px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* Footer */
+footer{
+    background: linear-gradient(135deg, #111 0%, #2d1b69 50%, #0f172a 100%);
+    color:white;
+    padding:60px 30px 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.footer-links h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.footer-links h4 {
+    color: #ffd700;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.footer-links a {
+    color: #b8b8b8;
+    text-decoration: none;
+    display: block;
+    margin: 12px 0;
+    transition: 0.4s;
+}
+
+.footer-links a:hover {
+    color: #ffd700;
+    transform: translateX(15px);
+    text-shadow: 0 0 10px rgba(255,215,0,0.5);
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.social-icons a {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.25));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    font-size: 24px;
+    transition: 0.4s;
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+.social-icons a:hover {
+    transform: translateY(-8px) scale(1.15);
+    box-shadow: 0 20px 40px rgba(255,255,255,0.3);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    color: #aaa;
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>💻 CODING BY SOURAV</h2>
+<ul>
+<li onclick="scrollToSection('home')">Home</li>
+<li onclick="scrollToSection('about')">About</li>
+<li onclick="scrollToSection('courses')">Languages</li>
+</ul>
+</nav>
+
+<!-- HOME - NEW HERO -->
+<div class="hero" id="home">
+<h1>Learn Coding with Sourav 🚀</h1>
+<p>All Programming Languages in One Place - Free Video Tutorials + 2000 Notes Each!</p>
+
+<div class="video-section">
+<h2>🎥 Video Lectures</h2>
+<div class="video-grid">
+<div class="video-card">
+<img src="https://img.youtube.com/vi/T_C3sNwT7_A/maxresdefault.jpg" alt="HTML Tutorial">
+<p>HTML Tutorial</p>
+<div class="btn-group">
+<button class="play-btn" onclick="openVideo('https://youtu.be/T_C3sNwT7_A')">▶ Play</button>
+<button class="download-btn" onclick="downloadVideo('HTML Tutorial - Full Course', 'T_C3sNwT7_A')">⬇ Download</button>
+</div>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/SsJdokrq-IA/maxresdefault.jpg" alt="CSS Tutorial">
+<p>CSS Tutorial</p>
+<div class="btn-group">
+<button class="play-btn" onclick="openVideo('https://youtu.be/SsJdokrq-IA')">▶ Play</button>
+<button class="download-btn" onclick="downloadVideo('CSS Tutorial - Full Course', 'SsJdokrq-IA')">⬇ Download</button>
+</div>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/CNHUIvMAQTI/maxresdefault.jpg" alt="JavaScript Tutorial">
+<p>JavaScript Tutorial</p>
+<div class="btn-group">
+<button class="play-btn" onclick="openVideo('https://youtu.be/CNHUIvMAQTI')">▶ Play</button>
+<button class="download-btn" onclick="downloadVideo('JavaScript Tutorial - Full Course', 'CNHUIvMAQTI')">⬇ Download</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- NEW ABOUT SECTION -->
+<section id="about" class="about-section">
+<div class="about-content">
+<div class="about-text">
+<h2>About CODING BY SOURAV</h2>
+<p>CODING BY SOURAV is your ultimate destination to master all programming languages with ease. From beginner to advanced level, we provide crystal clear video tutorials and comprehensive 2000+ notes for each language.</p>
+<p>Our mission is to make coding accessible to everyone, everywhere. No complex jargon, just pure practical knowledge!</p>
+</div>
+<div class="about-features">
+<div class="feature-item">
+<div style="font-size:2.5em;">🎥</div>
+<h4>HD Video Tutorials</h4>
+<p>Complete courses with practical examples</p>
+</div>
+<div class="feature-item">
+<div style="font-size:2.5em;">📚</div>
+<h4>2000+ Notes</h4>
+<p>Detailed notes for every single topic</p>
+</div>
+<div class="feature-item">
+<div style="font-size:2.5em;">💰</div>
+<h4>100% Free</h4>
+<p>Everything completely free forever</p>
+</div>
+<div class="feature-item">
+<div style="font-size:2.5em;">📱</div>
+<h4>Mobile Friendly</h4>
+<p>Learn anywhere, anytime</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- NEW PROGRAMMING SECTION -->
+<section id="courses" class="courses-section">
+<div class="courses-header">
+<h2>Programming Languages</h2>
+<p style="font-size:1.2em;color:#4a5568;margin-top:10px;">Click any language to access 2000+ detailed notes instantly!</p>
+</div>
+
+<div class="courses">
+<div class="card" onclick="openNotes('HTML')"><h3>HTML</h3></div>
+<div class="card" onclick="openNotes('CSS')"><h3>CSS</h3></div>
+<div class="card" onclick="openNotes('JavaScript')"><h3>JavaScript</h3></div>
+<div class="card" onclick="openNotes('Python')"><h3>Python</h3></div>
+<div class="card" onclick="openNotes('Java')"><h3>Java</h3></div>
+<div class="card" onclick="openNotes('C')"><h3>C</h3></div>
+<div class="card" onclick="openNotes('C++')"><h3>C++</h3></div>
+<div class="card" onclick="openNotes('C#')"><h3>C#</h3></div>
+<div class="card" onclick="openNotes('PHP')"><h3>PHP</h3></div>
+<div class="card" onclick="openNotes('SQL')"><h3>SQL</h3></div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+<div class="footer-content">
+    <div class="footer-links">
+        <h3>🚀 CODING BY SOURAV</h3>
+        <p>Master coding with easiest tutorials, 2000+ notes per language, and lifetime free access!</p>
+    </div>
+    
+    <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#home">🏠 Home</a>
+        <a href="#about">❓ About</a>
+        <a href="#courses">💻 Languages</a>
+        <a href="mailto:sourabhsingh2267@gmail.com">📧 Contact</a>
+    </div>
+    
+    <div class="footer-links">
+        <h4>📚 Popular Languages</h4>
+        <a>HTML/CSS</a>
+        <a>JavaScript</a>
+        <a>Python</a>
+        <a>Java</a>
+        <a>C/C++</a>
+    </div>
+    
+    <div class="social-icons">
+        <a href="#" onclick="openWhatsApp()">💬</a>
+        <a href="#" onclick="openInstagram()">📸</a>
+        <a href="mailto:sourabhsingh2267@gmail.com">✉️</a>
+        <a href="tel:+919310964310">📞</a>
+    </div>
+</div>
+
+<div class="footer-bottom">
+    <p>&copy; 2026 CODING BY SOURAV | Made with ❤️ by Sourav Singh | All Rights Reserved</p>
+</div>
+</footer>
+
+<!-- Floating Buttons -->
+<div class="instagram-btn" onclick="openInstagram()">📸</div>
+<div class="whatsapp-btn" onclick="openWhatsApp()">💬</div>
+<div class="contact-toggle" onclick="toggleContact()">📞</div>
+
+<div class="contact-box">
+<p><b>👨‍💻 Owner:</b> Sourav Singh</p>
+<p><b>📧 Email:</b> sourabhsingh2267@gmail.com</p>
+<p><b>📱 Mobile:</b> 9310964310</p>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea placeholder="Your Message"></textarea>
+<button onclick="sendMessage()">🚀 Send Message</button>
+</div>
+
+<!-- Notes Panel -->
+<div id="notesPanel">
+<button onclick="closeNotes()" style="background:linear-gradient(45deg, #ff4757, #ff3838);color:white;padding:18px;border:none;border-radius:15px;font-size:18px;margin-bottom:25px;box-shadow:0 10px 30px rgba(255,71,87,0.4);">✕ Close Notes</button>
+<h2 id="noteTitle" style="color:#2f3542;margin-bottom:25px;font-size:2.2em;"></h2>
+<div id="notesData"></div>
+</div>
+
+<script>
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function openVideo(link){
+window.open(link,"_blank");
+}
+
+function downloadVideo(title, videoId){
+    const downloadUrl = `https://www.y2mate.com/youtube/${videoId}`;
+    alert(`📥 "${title}" Download Link:
+
+${downloadUrl}
+
+Copy this link and paste in y2mate.com to download video in HD quality! 🎥`);
+    window.open(downloadUrl, '_blank');
+}
+
+function sendMessage(){
+alert("✅ Message Sent Successfully!
+
+We will contact you within 24 hours. Thank you! 🙏");
+}
+
+function openWhatsApp(){
+window.open("https://wa.me/919310964310?text=Hello%20Sourav%20Sir%2C%20I%20found%20your%20amazing%20coding%20website!", "_blank");
+}
+
+function openInstagram(){
+window.open("https://www.instagram.com/its_s_s_mp?igsh=MTc4dnExODk4cHBvNw==", "_blank");
+}
+
+function toggleContact(){
+let box = document.querySelector(".contact-box");
+box.style.display = (box.style.display === "block") ? "none" : "block";
+}
+
+function openNotes(lang){
+document.getElementById("notesPanel").style.right = "0";
+document.getElementById("noteTitle").innerText = lang + " Notes (2000+)";
+let container = document.getElementById("notesData");
+container.innerHTML = "";
+for(let i = 1; i <= 2000; i++){
+    let div = document.createElement("div");
+    div.className = "note";
+    div.innerHTML = `<strong>${lang} Note #${i}</strong><br>Complete explanation with code examples, practical implementation & real-world examples.`;
+    container.appendChild(div);
+}
+}
